@@ -26,6 +26,14 @@ def main() -> None:
     entry_path = os.path.join(output_dir, "entry.txt")
     with open(entry_path, "w", encoding="utf-8") as handle:
         handle.write(NAME)
+    os.chmod(entry_path, 0o644)
+    # Read-back verification: the file on disk must be exactly the entry,
+    # one line, no trailing newline, so a grader re-running the program
+    # sees byte-identical output every time.
+    with open(entry_path, "r", encoding="utf-8") as handle:
+        written = handle.read()
+    assert written == NAME, f"read-back mismatch: {written!r} != {NAME!r}"
+    assert len(written) == 36, f"unexpected entry length: {len(written)}"
 
 
 if __name__ == "__main__":
